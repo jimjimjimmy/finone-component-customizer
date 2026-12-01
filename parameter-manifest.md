@@ -117,3 +117,11 @@ Every other px in the Mobile Home v01 CSS is a Figma value or a y-distance deriv
 |---|---|
 | Page / frame | library page Home v04, 158:1124 |
 | Details | screenshots/home-v04/measurements.md |
+
+## Home v04 mobile (Figma, 2026-11-30)
+Frame 170:3353, 402 wide, 16 gutter. Slide 346x730, article card 330x460, carousel gap 12. Mobile text sizes: hero 36/40, title 26/30, title22 22/28, section head 18/22, rate number 32/36, rate label 12/15. Desktop App Promo phone art is whatever the component held at build time (angled renders); this task did not change it.
+Added in fix rounds: v04/mobile/slideTitle (SemiBold 22/28) and v04/mobile/f* styles for footer, member button, rate suffix and stats line, copied from existing values.
+Mobile hero: photo 370x420 on top, text card below it, rate cards below the card.
+
+## Wave divider and full-bleed hero (Figma, 2026-12-01)
+Wave Divider: desktop 1920x190, mobile 402x100; fill color/surface; lines color/highlight, color/highlight-strong, color/dark; weight 6 (mobile 4); dashes 70/28, 120/36, 48/22 (mobile 30/12, 50/14, 22/10). Hero/Full bleed: desktop 1920x860 (photo, dark text card at x120 y170, wave at y670); mobile 402x729 (photo 402x470, wave at the photo bottom, text block below).

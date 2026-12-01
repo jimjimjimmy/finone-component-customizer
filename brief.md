@@ -141,3 +141,27 @@ Acceptance: every block matches the engineer's DOM and renders at the same size 
 - Budget: one build, up to 2 review/fix rounds. At the cap stop and ask.
 - Carried open from part 1: PP-11, PP-12 (low), PP-13 (card fill literal black, awaiting PM decision).
 - Clarification 2026-11-30: footer stays a page frame, per the earlier PM decision in v2026-11-26.2.
+
+## Task: Home v04 mobile (Figma library), v2026-11-30.4
+Source: desktop frame 158:1124, page "Home v04". Deliverable: a 402 wide "D Home v04 / Mobile" frame in the same file, built from mobile versions of the v04 components. Figma only.
+Copy source: the desktop frame, unchanged.
+Acceptance:
+1. Same sections, order and copy as desktop.
+2. Reusable parts are components with a Viewport=Mobile variant; desktop variants and the desktop frame look unchanged.
+3. Colours keep the desktop variable bindings and brand mode; text uses v04 text styles (mobile sizes where needed).
+4. 402 wide, 16px side gutter. Only carousel peeks run off the edge. No clipped, overlapping or sub-12px text (legal and store badge art excepted).
+5. Faces are not covered by text cards; text sits in the lower half of photos.
+6. Buttons and arrows are at least 32px tall.
+Budget: up to 2 review/fix rounds, then stop and ask.
+Clarification, 2026-11-30 (set by the lead as PM, user not asked): in acceptance 2, "reusable parts" means the v04 components and header whose layout differs by size. Pagination is shared unchanged, the footer stays a page frame, and the articles heading and "All Articles" link are loose layers on both sizes.
+
+## Task: Wave divider and full-bleed hero (Figma library), v2026-12-01.1
+Inspiration: a public site whose hero photo ends in a curved edge with three dashed lines. We draw our own artwork and copy none of theirs. Figma only, in the FinOne Block Library, page "Home v04".
+Deliverable: component set "Wave Divider" (Viewport=Desktop 1920 wide, Mobile 402 wide) and component set "Hero/Full bleed" (Viewport=Desktop, Mobile) that uses it, plus a preview frame of each size on the page background.
+Acceptance:
+1. The wave fill is bound to color/surface and the three dashed lines to brand colour variables, so a brand mode switch recolours them (check Home v04 and Granite).
+2. The wave scales to the full width and ends flush on both sides; nothing clipped; no seam where it meets the next section.
+3. Photo subject (face, phone) stays visible above the wave; hero text never overlaps the wave.
+4. Text uses v04 text styles (mobile styles on mobile); desktop 1920 and mobile 402 wide; buttons at least 32px high.
+5. Existing components and the desktop and mobile Home v04 frames are unchanged.
+Budget: up to 2 review/fix rounds, then stop and ask.
