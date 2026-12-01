@@ -1,0 +1,127 @@
+/* Photo Promo block. Scoped to .layout.pp so no other block is affected. Values from Figma set UzQaZ0J7eOauqwG6sF8PSt 54:302. */
+.layout.pp { --pp-h: 720px; --pp-ink: var(--color-dark); position: relative; margin: 0; padding: 0; overflow: hidden; }
+.layout.pp.pp-h600 { --pp-h: 600px; }
+.layout.pp .pp-frame { position: relative; display: flex; flex-direction: column; }
+.layout.pp .pp-photo { position: relative; overflow: hidden; }
+.layout.pp .pp-photo img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--pp-focal, 50% 30%); }
+.layout.pp .pp-copy { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; gap: 40px; text-align: left; }
+.layout.pp .pp-text { display: flex; flex-direction: column; gap: 8px; }
+.layout.pp .pp-copy .eyebrow { margin: 0; font-family: var(--font-body); font-size: 14px; font-weight: 900; line-height: 18px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--pp-ink); }
+.layout.pp .pp-copy h2 { margin: 0; font-family: var(--font-body); font-size: 34px; font-weight: 400; line-height: 37px; color: var(--color-tertiary); }
+.layout.pp .pp-copy p { margin: 8px 0 0; font-family: var(--font-body); font-size: 20px; font-weight: 400; line-height: 25px; color: var(--pp-ink); text-shadow: none; }
+.layout.pp .cta-group, .layout.pp .cta-group .flex-buttons { margin: 0; padding: 0; }
+.layout.pp .cta-group .flex-buttons { display: flex; flex-wrap: wrap; gap: 16px; justify-content: flex-start; }
+.layout.pp .cta-group .btn { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; height: 36px; min-height: 0; margin: 0; padding: 0 18px; border: 1px solid transparent; border-radius: var(--radius-button, 5px); font-family: var(--font-body); font-size: 19px; font-weight: 700; line-height: 28.5px; text-transform: uppercase; white-space: nowrap; }
+.layout.pp .cta-group .btn-primary { background: var(--color-tertiary); border-color: var(--color-tertiary); color: var(--color-white); }
+.layout.pp .cta-group .btn-secondary { background: var(--color-white); border-color: var(--color-tertiary); color: var(--color-tertiary); }
+.layout.pp .cta-group .btn:hover { filter: brightness(.9); }
+
+/* Fade: serif title. Fade light: sans accent title and accent buttons. */
+.layout.pp-fade .pp-copy h2 { font-family: var(--font-heading); font-size: 36px; line-height: 47px; }
+.layout.pp-fadelight .pp-copy h2 { font-weight: 600; color: var(--color-accent); }
+.layout.pp-fadelight .cta-group .btn-primary { background: var(--color-accent); border-color: var(--color-accent); }
+.layout.pp-fadelight .cta-group .btn-secondary { border-color: var(--color-accent); color: var(--color-accent); }
+
+/* Centred: white text on a bottom-weighted dark gradient (the library hero uses a flat 50% overlay) */
+.layout.pp-centred .pp-copy { align-items: center; text-align: center; gap: 32px; }
+.layout.pp-centred .pp-text { align-items: center; gap: 10px; max-width: 920px; }
+.layout.pp-centred .pp-copy .eyebrow { color: var(--color-white); line-height: 21px; letter-spacing: 1px; }
+.layout.pp-centred .pp-copy h2 { font-family: var(--font-heading); font-size: 48px; font-weight: 700; line-height: 57.6px; color: var(--color-white); }
+.layout.pp-centred .pp-copy p { margin-top: 10px; font-size: 22px; line-height: 33px; color: var(--color-white); }
+.layout.pp-centred .cta-group .flex-buttons { justify-content: center; gap: 20px; }
+.layout.pp-centred .cta-group .btn { height: 50.5px; }
+.layout.pp-centred .cta-group .btn-primary { background: var(--color-white); border-color: var(--color-white); color: var(--color-dark); }
+.layout.pp-centred .cta-group .btn-secondary { background: transparent; border-color: var(--color-white); color: var(--color-white); }
+
+/* Card on photo (D Home v04) */
+.layout.pp-card .pp-copy { gap: 16px; box-sizing: border-box; background: rgba(0,0,0,.8); border-radius: 24px; padding: 24px 40px; }
+.layout.pp-card .pp-copy .eyebrow { color: #C1C2C3; }
+.layout.pp-card .pp-copy h2 { font-family: var(--font-heading); font-weight: 600; color: var(--pp-card-title, #FFF1C7); }
+.layout.pp-card .pp-copy p { color: #C1C2C3; }
+.layout.pp-card .cta-group { padding-top: 24px; }
+.layout.pp-card .cta-group .btn-primary { background: var(--color-accent); border-color: var(--color-accent); }
+.layout.pp-card .cta-group .btn-secondary { border-color: var(--color-accent); color: var(--color-accent); }
+
+@media (min-width: 1050px) {
+  .layout.pp .pp-frame { min-height: var(--pp-h); }
+  /* split: photo 729/1920, copy panel on cream with 200/1920 side padding, vertically centred (text never covers the photo) */
+  .layout.pp-split .pp-frame { display: grid; grid-template-columns: 37.96875% minmax(0, 1fr); background: var(--color-surface); }
+  .layout.pp-split.pp-photo-right .pp-frame { grid-template-columns: minmax(0, 1fr) 37.96875%; }
+  .layout.pp-split .pp-photo { grid-row: 1; grid-column: 1; }
+  .layout.pp-split .pp-copy { grid-row: 1; grid-column: 2; align-self: center; padding: 40px clamp(40px, 10.4167vw, 200px); }
+  .layout.pp-split.pp-photo-right .pp-photo { grid-column: 2; }
+  .layout.pp-split.pp-photo-right .pp-copy { grid-column: 1; }
+
+  /* overlay styles: photo fills the frame, copy sits at the bottom */
+  .layout.pp-centred .pp-photo, .layout.pp-fade .pp-photo, .layout.pp-card .pp-photo, .layout.pp-fadelight .pp-photo { position: absolute; inset: 0; }
+  .layout.pp-centred .pp-frame, .layout.pp-fade .pp-frame, .layout.pp-card .pp-frame, .layout.pp-fadelight .pp-frame { justify-content: flex-end; }
+
+  .layout.pp-centred .pp-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 22%, rgba(0,0,0,.45) 52%, rgba(0,0,0,.76) 100%); }
+  .layout.pp-centred .pp-copy { width: 100%; padding: 40px 90px 48px; box-sizing: border-box; }
+  .layout.pp-centred.pp-h600 .pp-copy { padding-bottom: 32px; }
+
+  .layout.pp-fade .pp-photo::after, .layout.pp-fadelight .pp-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(121.17deg, rgba(255,255,255,0) 36.29%, rgba(255,255,255,.8) 54.17%, #fff 95.89%), linear-gradient(174.05deg, rgba(255,255,255,0) 32.82%, rgba(255,255,255,.64) 67.96%, rgba(255,255,255,.8) 103.09%); }
+  .layout.pp-fade.pp-photo-right .pp-photo::after, .layout.pp-fadelight.pp-photo-right .pp-photo::after { background: linear-gradient(238.83deg, rgba(255,255,255,0) 36.29%, rgba(255,255,255,.8) 54.17%, #fff 95.89%), linear-gradient(185.95deg, rgba(255,255,255,0) 32.82%, rgba(255,255,255,.64) 67.96%, rgba(255,255,255,.8) 103.09%); }
+  /* copy column: 599 wide, starting 40px right of centre (photo left) or ending 40px left of centre (photo right) */
+  .layout.pp-fade .pp-copy, .layout.pp-fadelight .pp-copy { width: min(599px, calc(50% - 64px)); margin: 0 0 48px calc(50% + 40px); }
+  .layout.pp-fade.pp-photo-right .pp-copy, .layout.pp-fadelight.pp-photo-right .pp-copy { margin-left: calc(50% - 40px - min(599px, calc(50% - 64px))); }
+  .layout.pp-fade.pp-h600 .pp-copy, .layout.pp-fadelight.pp-h600 .pp-copy { width: min(679px, calc(50% - 64px)); gap: 24px; margin-bottom: 28px; }
+  .layout.pp-fade.pp-h600.pp-photo-right .pp-copy, .layout.pp-fadelight.pp-h600.pp-photo-right .pp-copy { margin-left: calc(50% - 40px - min(679px, calc(50% - 64px))); }
+
+  /* fade light: white page, 1440 frame with hairlines; the photo and fade sit inside the frame */
+  .layout.pp-fadelight { background: var(--color-white); padding: 0 clamp(24px, 12.5vw, 240px); }
+  .layout.pp-fadelight::before { content: ""; position: absolute; top: 0; bottom: 0; left: clamp(23px, calc(12.5vw - 1px), 239px); right: clamp(23px, calc(12.5vw - 1px), 239px); border-left: 1px solid var(--color-border, #C1C2C3); border-right: 1px solid var(--color-border, #C1C2C3); }
+  .layout.pp-fadelight .pp-photo { top: 48px; bottom: 48px; border: 1px solid var(--color-border, #C1C2C3); }
+  .layout.pp-fadelight.pp-h600 .pp-photo { top: 24px; bottom: 24px; }
+  .layout.pp-fadelight .pp-copy { margin-bottom: 68px; }
+  .layout.pp-fadelight.pp-h600 .pp-copy { margin-bottom: 40px; }
+
+  /* card: 1440 rounded photo, 679 card bottom corner (40 in, 32 up) */
+  .layout.pp-card { padding: 0 clamp(24px, 12.5vw, 240px); }
+  .layout.pp-card .pp-photo { border-radius: 40px; }
+  .layout.pp-card .pp-copy { align-self: flex-end; width: min(679px, calc(100% - 80px)); margin: 24px 40px 32px; }
+  .layout.pp-card.pp-photo-right .pp-copy { align-self: flex-start; }
+  .layout.pp-card.pp-h600 .pp-copy { width: min(800px, calc(100% - 80px)); gap: 12px; padding-top: 20px; padding-bottom: 20px; margin-bottom: 24px; }
+  .layout.pp-card.pp-h600 .cta-group { padding-top: 8px; }
+}
+
+/* Below 1050: photo over copy (Figma 402px frames: photo 380, copy 24 padding, equal buttons). 280px photo at the 600 size is derived. */
+@media (max-width: 1049.98px) {
+  .layout.pp .pp-photo { height: 380px; }
+  .layout.pp.pp-h600 .pp-photo { height: 280px; }
+  .layout.pp .pp-copy { padding: 24px 24px 40px; background: var(--color-white); }
+  .layout.pp .pp-copy p { font-size: 16px; line-height: 20px; }
+  .layout.pp-fade .pp-copy h2 { font-size: 34px; line-height: 44px; }
+  .layout.pp .cta-group, .layout.pp .cta-group .flex-buttons { width: 100%; }
+  .layout.pp .cta-group .flex-buttons { flex-wrap: wrap; }
+  .layout.pp .cta-group .btn { flex: 1 1 150px; }
+  /* centred (derived): text stays over the photo, bottom aligned, stacked buttons */
+  .layout.pp-centred .pp-frame { min-height: 520px; justify-content: flex-end; }
+  .layout.pp-centred.pp-h600 .pp-frame { min-height: 460px; }
+  .layout.pp-centred .pp-photo, .layout.pp-centred.pp-h600 .pp-photo { position: absolute; inset: 0; height: auto; }
+  .layout.pp-centred .pp-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.05) 15%, rgba(0,0,0,.62) 50%, rgba(0,0,0,.82) 100%); }
+  .layout.pp-centred .pp-copy { background: none; padding: 160px 24px 32px; gap: 20px; }
+  .layout.pp-centred .pp-copy h2 { font-size: 32px; line-height: 38.4px; }
+  .layout.pp-centred .pp-copy p { font-size: 16px; line-height: 24px; }
+  .layout.pp-centred .cta-group .flex-buttons { flex-direction: column; gap: 12px; }
+  .layout.pp-centred .cta-group .btn { flex: 0 0 auto; width: 100%; height: 44px; }
+  /* card (derived): dark card below a rounded photo */
+  .layout.pp-card { padding: 0 16px; }
+  .layout.pp-card .pp-photo { border-radius: 24px; }
+  .layout.pp-card .pp-copy { background: #101112; margin-top: -24px; padding: 24px; }
+}
+
+/* 1050-1599: wider copy column and slightly smaller display type, so overlay copy stays in the bottom half */
+@media (min-width: 1050px) and (max-width: 1599.98px) {
+  .layout.pp-fadelight { padding: 0 40px; }
+  .layout.pp-fadelight::before { left: 39px; right: 39px; }
+  .layout.pp-fade .pp-copy, .layout.pp-fadelight .pp-copy, .layout.pp-fade.pp-h600 .pp-copy, .layout.pp-fadelight.pp-h600 .pp-copy { width: 58%; margin-left: 38%; gap: 20px; }
+  .layout.pp-fade.pp-photo-right .pp-copy, .layout.pp-fadelight.pp-photo-right .pp-copy, .layout.pp-fade.pp-h600.pp-photo-right .pp-copy, .layout.pp-fadelight.pp-h600.pp-photo-right .pp-copy { margin-left: 4%; }
+  .layout.pp-fade .pp-copy h2 { font-size: 30px; line-height: 39px; }
+  .layout.pp-fadelight .pp-copy h2 { font-size: 28px; line-height: 31px; }
+  .layout.pp-fade .pp-copy p, .layout.pp-fadelight .pp-copy p { font-size: 18px; line-height: 23px; }
+  .layout.pp-centred .pp-text { max-width: 1040px; }
+  .layout.pp-centred .pp-copy { gap: 24px; }
+  .layout.pp-centred .pp-copy h2 { font-size: 40px; line-height: 48px; }
+  .layout.pp-centred .pp-copy p { font-size: 18px; line-height: 27px; }
+}

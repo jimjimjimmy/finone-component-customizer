@@ -41,6 +41,10 @@ function firstDiff(a, b) {
   for (let i = 0; i < n; i++) if (a[i] !== b[i]) return { at: i, mine: a[i] ?? '(missing)', theirs: b[i] ?? '(missing)', ctx: a.slice(Math.max(0, i - 2), i).join('\n') };
   return null;
 }
+/* Expected difference (approved 2026-11-26): the engineer's disclosure field holds JSON-escaped list codes that lost their backslashes.
+   Only these two exact runs are cleaned, and only in the disclosures block; every other difference there still fails. */
+const DISCLOSURE_CODES = ['u003c/liu003ern tu003cliu003e', 'u003c/liu003ernu003c/olu003ern'];
+const expected = (html, type) => (type === 'disclosures' ? DISCLOSURE_CODES.reduce((h, c) => h.replace(c, ' '), html) : html);
 /* The engineer's page, parsed by the browser's own HTML5 parser (identical to what the live site's DOM looks like). */
 async function engineerBlocks() {
   const doc = new DOMParser().parseFromString(await (await fetch('source/blocks.html')).text(), 'text/html');
@@ -55,7 +59,7 @@ export async function run(ordered, demo) {
   const jobs = ordered.map((i) => ({ id: String(i), mine: () => renderBlock(demo[i]), raw: () => theirs.block(i), type: demo[i].type }));
   jobs.push({ id: 'header', mine: () => siteHeader(header), raw: () => theirs.header, type: 'siteHeader' }, { id: 'footer', mine: () => siteFooter(footer), raw: () => theirs.footer, type: 'siteFooter' });
   for (const j of jobs) {
-    const raw = j.raw();
+    const raw = expected(j.raw(), j.type);
     const strip = j.type === 'certificateCalculator' ? '#fin-cd-calculator' : j.type === 'rateTable' ? '.rates-table' : null; /* rates-table: Finalytics fills it client-side, static markup is empty */ /* engineer mount point is empty (vendor-injected widget) */
     const A = lines(j.mine(), strip), B = lines(raw, strip);
     const d = firstDiff(A, B);

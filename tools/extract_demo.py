@@ -270,7 +270,9 @@ for i, s in enumerate(secs):
     out[i] = gen(s, i); out[i]['props']['spacing'] = spacing_of(s)
 _disc = [x for x in L.parse(str(root / 'source' / 'blocks.html')).getroot().xpath('//section[contains(@class,"acf-section")]') if x.xpath('.//div[contains(concat(" ",@class," ")," disclosures ")]')][-1]  # innermost
 _d = one(_disc, './/div[contains(@class,"disclosure-content")]')
-out[57] = {'type': 'disclosures', 'props': {'html': re.sub(r'^<h6>.*?</h6>\s*', '', inner(_d)), 'spacing': spacing_of(_disc)}}
+# The CMS field holds a JSON-escaped list that lost its backslashes; drop those codes (source/blocks.html stays verbatim).
+_html = re.sub(r'(?:u003c/?(?:li|ol)u003e|(?<=u003e)rn(?:\s*t(?=u003c))?)+', ' ', re.sub(r'^<h6>.*?</h6>\s*', '', inner(_d)))
+out[57] = {'type': 'disclosures', 'props': {'html': _html, 'spacing': spacing_of(_disc)}}
 (root / 'js' / 'demo').mkdir(exist_ok=True)
 (root / 'js' / 'demo' / 'granite.json').write_text(json.dumps(out, indent=1, ensure_ascii=False))
 print(len(out), 'extracted so far')

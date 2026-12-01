@@ -101,5 +101,11 @@ export function applyOverrides(demo) {
     buttons: [{ label: 'Apply now', href: '#', variant: 'primary' }, { label: 'Learn More', href: '#', variant: 'secondary' }], image: M + 'feature-image.jpg' } };
   demo[144] = { type: 'promoCards', props: { pt: 'none', pb: 'none', bg: 'none', cols: 3, title: 'What’s Happening at Granite', body: '',
     cards: [0, 1, 2].map(() => ({ eyebrow: 'Eyebrow category', title: 'Sed ut perspiciatis unde omnis', body: '<p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione.</p>', button: { label: 'Learn more', href: '#', variant: 'text' }, image: M + 'article.jpg' })) } };
+  /* 8. Photo Promo block: five styles, 720 with the long Figma sample copy, 600 with one short line. Photos are the Figma exports already in the repo. */
+  const ppLong = { eyebrow: 'Eyebrow category', title: 'Sed ut perspiciatis unde omnis enim ad minima veniam, quis elam', body: 'Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia enim ipsam voluptatem quia voluptas.' };
+  const ppShort = { eyebrow: 'Savings', title: 'Give your savings a clear goal', body: 'Pick an account that fits how soon you will need the money.' };
+  const ppBtns = () => [{ label: 'Apply Now', href: '#', variant: 'primary' }, { label: 'Learn More', href: '#', variant: 'secondary' }];
+  [['centred', '720', 'left'], ['centred', '600', 'left'], ['split', '720', 'left'], ['split', '600', 'right'], ['fade', '720', 'left'], ['fade', '600', 'left'], ['fadeLight', '720', 'left'], ['fadeLight', '600', 'left'], ['card', '720', 'left'], ['card', '600', 'left']]
+    .forEach(([style, height, photoSide], i) => { demo[150 + i] = { type: 'photoPromo', props: { style, height, photoSide, focal: style === 'centred' ? '50% 6%' : '50% 20%', image: U + (style === 'centred' ? 'hero-woman-child-1920x1080-1.webp' : style === 'split' && photoSide === 'right' ? 'l08v3-hero.png' : 'l08-edge-feature.jpg'), ...(height === '600' ? ppShort : ppLong), buttons: ppBtns() } }; });
   return demo;
 }

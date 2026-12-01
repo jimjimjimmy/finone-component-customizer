@@ -3289,7 +3289,7 @@
  "57": {
   "type": "disclosures",
   "props": {
-   "html": "<p>APY = Annual Percentage Yield. A penalty may be imposed for early withdrawal, and fees may reduce earnings. Membership ($5) is required. Terms and conditions apply.u003c/liu003ern tu003cliu003eCredit Monitoring and Score are for informational and educational purposes only. There are various types of credit scores, and TruStone may use a different type of credit score to make lending decisions.u003c/liu003ernu003c/olu003ernParagraph of text beneath the heading to explain the heading. We’ll add onto it with another sentence and probably just keep going until we run out of words. Donec ultrices consectetur dui non cursus. Duis lorem mauris, scelerisque nec sem id, blandit sodales urna. Aliquam nec erat in leo luctus placerat. Etiam ex erat, consequat quis mauris et, dapibus congue mi.</p>",
+   "html": "<p>APY = Annual Percentage Yield. A penalty may be imposed for early withdrawal, and fees may reduce earnings. Membership ($5) is required. Terms and conditions apply. Credit Monitoring and Score are for informational and educational purposes only. There are various types of credit scores, and TruStone may use a different type of credit score to make lending decisions. Paragraph of text beneath the heading to explain the heading. We’ll add onto it with another sentence and probably just keep going until we run out of words. Donec ultrices consectetur dui non cursus. Duis lorem mauris, scelerisque nec sem id, blandit sodales urna. Aliquam nec erat in leo luctus placerat. Etiam ex erat, consequat quis mauris et, dapibus congue mi.</p>",
    "spacing": {
     "section": {
      "pt": "none",

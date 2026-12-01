@@ -7,7 +7,7 @@ export const newUid = () => 'b' + (++n) + Math.random().toString(36).slice(2, 5)
 /* Human label for one of the 58 demo blocks. */
 export function labelOf(entry) {
   const p = entry.props, t = entry.type;
-  const tag = { hero: () => `Hero ${p.size}${p.fade ? ' gradient-fade' : ''}${p.rates?.length ? ' + rates' : ''}${p.boxed ? ' boxed' : ''}${p.reverse ? ' reverse' : ''}`, promo: () => `Promo ${p.variant}${p.reverse ? ' reverse' : ''}${p.brandDark ? ' brand-dark' : ''}${p.edge ? ' edge-to-edge' : ''}`,
+  const tag = { photoPromo: () => `Photo promo ${p.style === 'fadeLight' ? 'fade light' : p.style === 'card' ? 'card on photo' : p.style} ${p.height}`, hero: () => `Hero ${p.size}${p.fade ? ' gradient-fade' : ''}${p.rates?.length ? ' + rates' : ''}${p.boxed ? ' boxed' : ''}${p.reverse ? ' reverse' : ''}`, promo: () => `Promo ${p.variant}${p.reverse ? ' reverse' : ''}${p.brandDark ? ' brand-dark' : ''}${p.edge ? ' edge-to-edge' : ''}`,
     banner: () => `Banner ${p.variant}`, steps: () => `Steps ${p.variant}`, quotes: () => `Quotes ${p.variant}`, quicklinks: () => `Quicklinks${p.link ? '' : ' (no link)'}${p.descriptions ? ' + text' : ''}`,
     featureGrid: () => `Feature grid${p.boxed ? ' boxed' : ''}${p.layout === 'vertical' ? ' vertical' : ''}`, introSection: () => `Intro: ${p.eyebrow || p.title || ''}`.slice(0, 40),
     staticCards: () => `Static cards (${p.cards.length})`, rateTable: () => `Rate table: ${p.name.replace('regular_', '')}`, postCards: () => `Posts${p.noBorder ? ' (news)' : ''}`,
@@ -17,7 +17,7 @@ export function labelOf(entry) {
   return tag ? tag() : t;
 }
 export const GROUPS = [['Heroes', ['hero']], ['Rates', ['rateCards', 'rateTable', 'certificateCalculator']], ['Links and features', ['quicklinks', 'featureGrid', 'anchorBar', 'breadcrumbs']],
-  ['Promo and banner', ['promo', 'banner', 'tabs']], ['Cards and editorial', ['actionCards', 'promoCards', 'productCards', 'staticCards', 'postCards', 'mixMatch']],
+  ['Promo and banner', ['photoPromo', 'promo', 'banner', 'tabs']], ['Cards and editorial', ['actionCards', 'promoCards', 'productCards', 'staticCards', 'postCards', 'mixMatch']],
   ['Data, steps, content', ['compareTable', 'steps', 'logoGrid', 'quotes', 'faq', 'richText', 'flexibleColumns', 'introSection', 'disclosures']]];
 
 export const TEMPLATES = {
@@ -30,6 +30,7 @@ export const TEMPLATES = {
   layout08: { name: 'Layout 08 (Yellow panel hero)', alert: false, preset: 'layout08', blocks: [120, 121, 122, 123] },  /* split panel hero + rate row, app promo on photo, edge feature, article cards (header/footer are site chrome) */
   mobile01: { name: 'Mobile Home v01 (Figma 230:48309)', alert: false, preset: 'layout02', blocks: [140, 141, 142, 143, 144] },  /* Figma Mobile Home v01: hero text, 3 rate cards, app feature, image + article, article carousel (footer is site chrome) */
   layout08v3: { name: 'Layout 08 v3 (Waves)', alert: false, preset: 'layout08', blocks: [130, 131, 132, 133] },  /* Figma 210:44688: mirrored panel hero with waves, split app promo, image-left feature on cream, flat article band, yellow footer */
+  photoPromos: { name: 'Photo Promos (720 and 600)', alert: false, preset: 'layout08', blocks: [150, 151, 152, 153, 154, 155, 156, 157, 158, 159] },
   blank: { name: 'Blank canvas', blocks: [] },
 };
 export const fromDemo = (demo, idx) => ({ uid: newUid(), idx, type: demo[idx].type, props: clone(demo[idx].props), hidden: false });
@@ -37,6 +38,7 @@ export const fromTemplate = (demo, id) => TEMPLATES[id].blocks.map((i) => fromDe
 
 /* Variant props exposed per block type. */
 export const VARIANTS = {
+  photoPromo: [['style', 'Style', ['centred', 'split', 'fade', 'fadeLight', 'card']], ['height', 'Height', ['600', '720']], ['photoSide', 'Photo side', ['left', 'right']]],
   hero: [['size', 'Size', ['marquee', 'large', 'medium', 'small']], ['boxed', 'Boxed'], ['reverse', 'Reverse'], ['fade', 'Gradient fade (marquee)'], ['tone', 'Text tone', ['light', 'dark']]],
   promo: [['variant', 'Variant', ['product', 'split', 'offset', 'full']], ['reverse', 'Reverse'], ['brandDark', 'Brand-dark background'], ['edge', 'Edge-to-edge media']],
   rateCards: [['appearance', 'Appearance', ['default', 'frosted']]],
@@ -68,6 +70,7 @@ export function fieldsOf(b) {
   const addU = (path, label) => { const v = getP(p, path); if (typeof v === 'string') out.push({ path, label, url: true, value: v }); };
   const addI = (path, label) => { const v = getP(p, path); if (typeof v === 'string' && v) out.push({ path, label, image: true, value: v }); };
   add('eyebrow', 'Eyebrow'); add('title', 'Headline'); add('body', 'Body', true);
+  if (b.type === 'photoPromo') { addI('image', 'Photo (URL or upload)'); add('focal', 'Photo focal point (e.g. 50% 30%)'); }
   if (p.main) { add('main.eyebrow', 'Eyebrow'); add('main.title', 'Headline'); add('main.body', 'Body', true); add('main.button.label', 'CTA label'); }
   if (p.phones === 'img') { addI('phoneImage', 'Phone screen image (URL or upload)'); for (const [k, l] of [['ring', 'Stat ring'], ['title', 'Stat title'], ['noteLead', 'Stat note (bold)'], ['note', 'Stat note'], ['earningLabel', 'Earning label'], ['earning', 'Earning amount'], ['spendingLabel', 'Spending label'], ['spending', 'Spending amount']]) add(`stats.${k}`, l); }
   if (p.main) addI('main.image', 'Main image (URL or upload)');

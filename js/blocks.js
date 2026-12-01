@@ -8,12 +8,13 @@ import { featureGrid } from './components/features.js';
 import { promo, banner, tabs } from './components/promos.js';
 import { actionCards, promoCards, productCards, staticCards, postCards, mixMatch } from './components/cards.js';
 import { compareTable, steps, logoGrid, quotes, faq } from './components/data.js';
+import { photoPromo } from './components/photo-promo.js';
 import { richText, flexibleColumns, anchorBar, breadcrumbs, disclosures, introSection } from './components/content.js';
 import { skipLinks, alertBar, siteHeader, siteFooter, speedbump } from './components/chrome.js';
 
 export const blocks = { hero, rateCards, rateTable, certificateCalculator, quicklinks, featureGrid, promo, banner, tabs, actionCards, promoCards,
   productCards, staticCards, postCards, mixMatch, compareTable, steps, logoGrid, quotes, faq, richText, flexibleColumns, anchorBar, breadcrumbs,
-  disclosures, introSection };
+  disclosures, introSection, photoPromo };
 export { wireCertificateCalculator, skipLinks, alertBar, siteHeader, siteFooter, speedbump };
 
 export function renderBlock(b) {

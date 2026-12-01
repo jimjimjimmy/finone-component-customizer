@@ -43,3 +43,77 @@ Hairlines in the footer: Figma stroke `#4B56A8` at 50% opacity, built as `color-
 
 ## All remaining px values (review round 2)
 Every other px in the Mobile Home v01 CSS is a Figma value or a y-distance derived from the footer frame child positions; see `screenshots/measurements.json` key `px_literals`. Computed colours and fonts vs Figma spec: `computed_vs_figma_spec`. The stat card blue is the `--color-secondary` token (#45bfe5), verified computed rgb(69, 191, 229).
+
+---
+# Parameter manifest: Figma library headers (set 59:363)
+
+| Element | Value | Bound to |
+|---|---|---|
+| Desktop frame | 1920x144, container 1440, pad 24 | literal |
+| Nav / utility / button text | 18 / 14 / 14 bold caps, lh 130% / 130% / auto | text styles "Your Header/*" (font/body, body-bold) |
+| Dark background, light text | #313233 | color/gray-dark |
+| Dark buttons | indigo (Open an account fill: see last row) | color/tertiary |
+| Light buttons | orange | color/accent |
+| Button radius, padding | 6/18/7/18 (mobile login sides 10) | radius/button |
+| Lines side rules | #d1d2d3 at 50% | literal |
+| Light lines frame | #c1c2c3, 1px left/right/bottom | color/border |
+| Logo | desktop 239 wide, mobile 145 | org/logo variant; Logo Theme ink variables |
+| Mobile | 402x86, pad 18, gap 16, icons 40 | literal |
+| Dark "Open an account" fill | tertiary, except Ironbridge and Harbor use accent | color/button-on-dark (Brand collection, 8 modes) |
+
+## Library fixes 2026-11-27
+| Element | Value | Bound to |
+|---|---|---|
+| Rate strip "See all rates" fill / label (On brand) | accent / white; Indigo & Yellow: white / tertiary | color/button-on-brand, color/button-on-brand-text |
+| Phone Stats title and note | #301f19; Ironbridge: white | color/on-secondary |
+| Large white text on highlight (On highlight rate numbers, Split hero titles) | white in Finalytics Design only; gray-dark elsewhere | color/on-highlight-display |
+| Split App Promo waves | not clipped, topmost layer (as source 213:45086) | component and instance clipping off |
+| Sample routing / NMLS (Ironbridge, Harbor, Evergreen, Summit) | Routing # 000000000 / NMLS: 000000 | org/routing-line, org/nmls-line |
+
+## Homepage concepts (page 99:13241)
+| Item | Value |
+|---|---|
+| Frames | A Guided 99:13488 / 99:14327 (Finalytics Design); B Rate-led 99:15158 / 99:15965 (Granite); C Offer-led 99:16764 / 99:17012 (Harbor) |
+| New concept sets | Alert Bar 99:13254, Resume Bar 99:13276, Quick Actions 99:13306, Wizard Start 99:13367, Rate Lead 99:13425, Offer Tiles 99:13487 |
+| Layout | desktop 1920 with 1440 content, mobile 402 |
+| Tokens | fills and strokes use Brand variables; radius/button, radius/card; text styles "Concept/*" bound to brand font variables; paddings and sizes are literal |
+| Reused | Your Site Header, Layout Hero (Light fade), Photo Promo, App Promo, Article Section (Boxed), Site Footer, Content Card, Button (instances, with text and photo overrides) |
+
+## Homepage concepts, round two (brief v2026-11-29.2)
+| Item | Value |
+|---|---|
+| New Brand mode | Meadow 111:1: tertiary #0f4034, accent #c2431c, highlight #d9f26b, secondary #a8dcc8, surface #f4f0e6, surface-alt #fbf8f1, body #1b2421, border #c9c4b6; Fraunces / DM Sans; radius button 999, card 20 |
+| Frames (desktop / mobile) | A2 115:15237 / 115:15620; B2 115:15993 / 115:16371; D 115:16742 / 115:17028 |
+| New sets | Goal Hero 113:15407 (5 goals x 2), Big Rate Hero 113:15536, Money Check 114:15194, Newsroom Masthead 114:15253, Newsroom Front 114:15372, Newsroom Sections 114:15449, Task Tiles |
+| Prototype | goal buttons and Start over (variant change, smart animate 450ms); money check answers and Try again (350ms) |
+| Layout | desktop 1920, content 1440; mobile 402; hero 880 (Goal), 940 (Big Rate) |
+
+## Visitor homepage E (brief v2026-11-29.4)
+| Item | Value |
+|---|---|
+| Frames | desktop 123:17471, mobile 123:17845 (Meadow) |
+| New sets | Join Check 123:17027 (4 answers x 2), Services Index 123:17078, Visitor Top 123:17233, Section Overviews 123:17376, Join and Visit 123:17470 |
+| Section colors (index, dots, bars) | tertiary, accent-dark, dark, highlight, secondary, tint |
+| Reused | Your Site Header (Lines; desktop main button relabelled "Become a member"), Button, cleaned concept footer |
+| Layout | desktop 1920 / 1440 content; mobile 402; overviews 3 x 2 of 448 |
+
+## Local front page F (brief v2026-11-29.5)
+| Item | Value |
+|---|---|
+| Frames | Visitor desktop 131:18369 / mobile 131:18928; Member desktop 131:18649 / mobile 131:19197 |
+| Set | Concept/Local Front 131:18368 (State x Viewport), one shared layout |
+| Reused | Your Site Header (Lines), Join Check (visitor), cleaned concept footer (member footer button reads Contact us); Finalytics logo pinned |
+| Prototype | header Login/Log out and the bar link navigate between states (dissolve 450ms, keeps scroll) |
+| Brand | Meadow; checked also Granite, Finalytics Design |
+
+## Photo Promo heights (brief v2026-11-30.2)
+| Item | Value |
+|---|---|
+| Set | 54:302, new property Height = Full / 720 / 600; styles Split, Fade, Fade light, Centred, Card on photo |
+| Details | screenshots/photo-promo-figma/measurements.md |
+
+## D Home v04 (brief v2026-11-30.3)
+| Item | Value |
+|---|---|
+| Page / frame | library page Home v04, 158:1124 |
+| Details | screenshots/home-v04/measurements.md |
