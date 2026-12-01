@@ -165,3 +165,14 @@ Acceptance:
 4. Text uses v04 text styles (mobile styles on mobile); desktop 1920 and mobile 402 wide; buttons at least 32px high.
 5. Existing components and the desktop and mobile Home v04 frames are unchanged.
 Budget: up to 2 review/fix rounds, then stop and ask.
+
+## Task: Layered waves between sections (Figma library), v2026-12-01.2
+Source: the user's reference image (three overlapping yellow wave layers, translucent over the photo bottom). Follow the style, draw our own shapes. Figma only, page "Home v04".
+Deliverable: (1) restyle the Wave Divider as layered translucent filled waves, with a Tone property (Surface, Cream, White, Dark = the colour of the section below) next to Viewport; (2) update Hero/Full bleed to use it; (3) new pages "D Home v04 / Waves" (1920) and "D Home v04 / Waves Mobile" (402) where a wave changes the section colour at each break: hero photo, surface, cream, surface, white footer.
+Acceptance:
+1. Wave layers use brand variables (tone colour) with layer opacity; a brand mode switch recolours them; no dashed lines.
+2. The wave is transparent above the curves and its solid layer matches the next section exactly; no seam or hairline; flush at both edges.
+3. Section content stays clear of the wave (no text, faces or card edges under it); same copy and order as the existing Home v04 pages.
+4. Desktop 1920 and mobile 402 wide; mobile keeps a 16px gutter; text uses v04 styles.
+5. The existing Home v04 desktop and mobile frames, and existing component sets other than the Wave Divider, are unchanged.
+Budget: up to 2 review/fix rounds, then stop and ask.

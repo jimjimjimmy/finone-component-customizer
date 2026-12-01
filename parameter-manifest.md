@@ -125,3 +125,6 @@ Mobile hero: photo 370x420 on top, text card below it, rate cards below the card
 
 ## Wave divider and full-bleed hero (Figma, 2026-12-01)
 Wave Divider: desktop 1920x190, mobile 402x100; fill color/surface; lines color/highlight, color/highlight-strong, color/dark; weight 6 (mobile 4); dashes 70/28, 120/36, 48/22 (mobile 30/12, 50/14, 22/10). Hero/Full bleed: desktop 1920x860 (photo, dark text card at x120 y170, wave at y670); mobile 402x729 (photo 402x470, wave at the photo bottom, text block below).
+
+## Layered waves (Figma, 2026-12-01)
+Wave Divider: desktop 1920x280, mobile 402x120; three layers at opacity 0.55, 0.3, 1.0; tone variables surface, highlight-wash, white, dark. Pages: desktop 1920x4727 and mobile 402x4746; wave sits on the section boundary, content stops at least 30px above (desktop) or 130px gap (mobile).
